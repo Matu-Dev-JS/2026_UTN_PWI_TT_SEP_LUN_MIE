@@ -1,8 +1,9 @@
 import { createRoot } from 'react-dom/client'
 import App from './App.jsx'
-import {PI, sumar} from './math.js'
+import PI, {sumar} from './math.js'
 
 console.log(sumar(1, 1))
+console.log(PI)
 
 createRoot(document.getElementById('root')).render(
 
