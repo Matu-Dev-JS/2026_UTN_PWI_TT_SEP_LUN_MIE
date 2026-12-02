@@ -1,6 +1,6 @@
 import React from 'react'
 import './index.css'
-import ProductCard from './Components/ProductCard'
+import ProductCard from './Components/ProductCard/ProductCard'
 
 export default function App() {
   return (
