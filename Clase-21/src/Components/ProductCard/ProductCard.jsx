@@ -21,6 +21,9 @@ LAS PROPS SIEMPRE SON DE TIPO DE DATO OBJETO
 /* 
 titulo, precio, descripcion
 */
+
+import './ProductCard.css'
+
 export default function ProductCard(props) {
 
     console.log("Props:", props)
