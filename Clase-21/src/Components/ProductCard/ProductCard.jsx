@@ -45,7 +45,8 @@ export default function ProductCard(props) {
         esPremiumLeyenda_JSX = <span>Apto para todos los planes</span>
     }
 
-
+    let is_pinned = false
+    let unread_messages = 0
 
     return (
         <div className={classNameTarjeta}>
@@ -55,7 +56,15 @@ export default function ProductCard(props) {
             <br />
             {esPremiumLeyenda_JSX}
             <button>Comprar</button>
+
+
+           {/*  {<span>{is_pinned ? '📌' : ''}</span>  } */}
+            {is_pinned && <span>📌</span>}
+            {
+                unread_messages > 0 && <span>{unread_messages} Mensajes</span>
+            }
+
+
         </div>
     )
 }
-
