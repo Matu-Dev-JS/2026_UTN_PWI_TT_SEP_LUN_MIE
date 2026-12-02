@@ -1,4 +1,5 @@
 import React from 'react'
+import './index.css'
 
 export default function App() {
   return (
@@ -14,6 +15,8 @@ export default function App() {
         title={'TV samsung 52"'} 
         price={400} 
         description={'lorem'}
+        descuento={30}
+        esPremium={true}
       />
     </div>
   )
@@ -44,13 +47,32 @@ function ProductCard (props){
 
   console.log("Props:", props)
 
+  let descuento_JSX = null
+
+  if(props.descuento){
+    descuento_JSX = <span>{props.descuento}% OFF</span>
+  }
+
+  let esPremiumLeyenda_JSX = null
+  let classNameTarjeta = 'tarjeta-producto'
+
+  if(props.esPremium){
+    esPremiumLeyenda_JSX = <span>Solo para plan pro</span>
+    classNameTarjeta = classNameTarjeta + ' ' + 'tarjeta-producto--premium'
+  }
+  else{
+    esPremiumLeyenda_JSX = <span>Apto para todos los planes</span>
+  }
+
+  
 
   return (
-    <div>
+    <div className={classNameTarjeta}>
       <h2>{props.title}</h2>
       <p>{props.description}</p>
-      <span>Precio: ${props.price} ARS</span>
+      <span>Precio: ${props.price} ARS</span> {descuento_JSX}
       <br/>
+      {esPremiumLeyenda_JSX}
       <button>Comprar</button>
     </div>
   )
