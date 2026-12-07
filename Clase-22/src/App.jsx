@@ -1,6 +1,7 @@
 import React, { useState } from 'react'
 import './index.css'
 import ProductCard from './Components/ProductCard/ProductCard'
+import Contador from './Components/Contador/Contador'
 
 export default function App() {
 
@@ -27,7 +28,7 @@ export default function App() {
     setEstaAbierto(false)
   }
 
-  console.log("me renderizo")
+  console.log("[App.jsx] me renderizo")
 
   /* 
   sintaxis operador ternario:
@@ -44,6 +45,9 @@ export default function App() {
         ? <button onClick={cerrar}>Cerrar</button>
         : <button onClick={abrir}>Abrir</button>
       }
+
+
+      <Contador/>
     </div>
   )
 }
