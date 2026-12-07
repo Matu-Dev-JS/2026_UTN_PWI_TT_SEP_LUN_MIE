@@ -5,48 +5,82 @@ import Contador from './Components/Contador/Contador'
 
 export default function App() {
 
-  /* 
-  useState es una funcion de react que nos permite crear estados
-  Recibe como parametro el valor inicial del estado
-  devuelve un array con 2 valores
-    el primer valor representa el valor actual del estado
-    el segundo valor representa la funcion de modificacion del estado (setter)
+  const usuarios_inicial = [
+    {
+      id: 1,
+      nombre: 'Pepe',
+      email: 'pepe@gmail.com'
+    },
+    {
+      id: 2,
+      nombre: 'Juan',
+      email: 'Juan@gmail.com'
+    },
+    {
+      id: 3,
+      nombre: 'Pedro',
+      email: 'pedro@gmail.com'
+    }
 
-  LOS ESTADOS SON INMUTABLES
-  el setter sirve para actualizar el valor de un estado PERO TAMBIEN cuando este es invocado como efecto secundario ACTUALIZA EL COMPONENTE (Lo vuelve a renderizar)
-  El estado al actualizarse re-renderizara el componente donde se creo (Y SUS COMPONENTES HIJOS)
-  */
-  const estadoEstaAbierto = useState(false)
-  const estaAbierto = estadoEstaAbierto[0] //Valor del estado
-  const setEstaAbierto = estadoEstaAbierto[1] //Funcion de actualizacion del estado (setter)
+  ]
 
-  function abrir (){
-    setEstaAbierto(true)
+  const usuariosState = useState(usuarios_inicial)
+  const usuarios = usuariosState[0]
+  const setUsuarios = usuariosState[1]
+
+  let usuarios_JSX = []
+
+
+  function eliminarUsuarioPorId (user_id){
+    const usuarios_cloned = [...usuarios]
+
+    for(const user of usuarios_cloned){
+      if(user.id === user_id){
+        const index = usuarios_cloned.indexOf(user)
+        usuarios_cloned.splice(index, 1)
+        setUsuarios(usuarios_cloned)
+        return
+      }
+    }
+    
   }
 
-  function cerrar (){
-    setEstaAbierto(false)
+  for(const usuario of usuarios){
+    usuarios_JSX.push(
+      <div key={usuario.id}>
+        <h2>{usuario.nombre}</h2>
+        <div>Email: <b>{usuario.email}</b></div>
+        <div>
+          Acciones: <button onClick={() => eliminarUsuarioPorId(usuario.id)}>Eliminar</button>
+        </div>
+        <hr/>
+      </div>
+    )
   }
 
-  console.log("[App.jsx] me renderizo")
 
   /* 
-  sintaxis operador ternario:
-  condicion 
-  ? console.log("caso true") 
-  : console.log("caso false")
+  eliminarTodosLosUsuarios
+    Debe eliminar a todos los usuarios del estado (osea que la lista debe quedar vacia)
+    Asociar esta funcion a un boton de 'eliminar usuarios'
   */
+
+
+  /* 
+  Listas de JSX
+  En jsx se pueden renderizar listas de elementos JSX
+  */
+  /* const titulos = [
+    <h1 key={1}>Hola</h1>,
+    <h2 key={2}>Que tal?</h2>,
+    <h3 key={3}>TOdo bien?</h3>
+  ] */
   return (
     <div>
       <h1>Hola mundo desde JS</h1>
-    
-      {
-        estaAbierto 
-        ? <button onClick={cerrar}>Cerrar</button>
-        : <button onClick={abrir}>Abrir</button>
-      }
-
-
+      {usuarios_JSX}
+      
+      
       <Contador/>
     </div>
   )
