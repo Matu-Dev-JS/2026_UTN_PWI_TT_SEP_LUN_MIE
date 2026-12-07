@@ -57,11 +57,11 @@ export default function App() {
       </div>
     )
   }
-  
+
 
 
   /* 
-  eliminarTodosLosUsuarios
+  eliminarTodosLosUsuarios (evento)
     Debe eliminar a todos los usuarios del estado (osea que la lista debe quedar vacia)
     Asociar esta funcion a un boton de 'eliminar usuarios'
   */
@@ -76,10 +76,20 @@ export default function App() {
     <h2 key={2}>Que tal?</h2>,
     <h3 key={3}>TOdo bien?</h3>
   ] */
+
+  function eliminarUsuarios (){
+    setUsuarios([])
+  }
   return (
     <div>
       <h1>Hola mundo desde JS</h1>
-      {usuarios_JSX}
+      {
+        usuarios.length === 0
+        ? <span>Lista de usuarios vacia</span>
+        : <div>
+          {usuarios_JSX}
+          <button onClick={eliminarUsuarios}>Eliminar usuarios</button>
+        </div>}
       
       
       <Contador/>
