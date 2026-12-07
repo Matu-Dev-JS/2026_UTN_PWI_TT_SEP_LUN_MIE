@@ -49,13 +49,20 @@ export default function App() {
   }
 
 
-  function seleccionarUsuarioPorId (user_id){
-
+  
+  function toggleSeleccionUsuarioPorId (user_id){
+    const usuarios_cloned = [...usuarios]
+    for (let usuario of usuarios_cloned) {
+      if (usuario.id === user_id) {
+   
+        usuario.seleccionado = !usuario.seleccionado
+        setUsuarios(usuarios_cloned)
+        return
+      }
+    }
   }
 
-  function deseleccionarUsuarioPorId(user_id){
-
-  }
+  console.log(usuarios)
 
   for(const usuario of usuarios){
     usuarios_JSX.push(
@@ -67,9 +74,10 @@ export default function App() {
           <button onClick={() => eliminarUsuarioPorId(usuario.id)}>Eliminar</button>
           {
             usuario.seleccionado 
-            ? <button onClick={deseleccionarUsuarioPorId}>quitar seleccion</button> 
-            : <button onClick={seleccionarUsuarioPorId}>seleccionar</button>
+            ? <button onClick={() => toggleSeleccionUsuarioPorId(usuario.id)}>quitar seleccion</button> 
+            : <button onClick={() => toggleSeleccionUsuarioPorId(usuario.id)}>seleccionar</button>
           }
+          <input type="checkbox" checked={usuario.seleccionado} onChange={() => toggleSeleccionUsuarioPorId(usuario.id)} />
         </div>
         <hr/>
       </div>
