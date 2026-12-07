@@ -9,17 +9,20 @@ export default function App() {
     {
       id: 1,
       nombre: 'Pepe',
-      email: 'pepe@gmail.com'
+      email: 'pepe@gmail.com',
+      seleccionado: true
     },
     {
       id: 2,
       nombre: 'Juan',
-      email: 'Juan@gmail.com'
+      email: 'Juan@gmail.com',
+      seleccionado: true
     },
     {
       id: 3,
       nombre: 'Pedro',
-      email: 'pedro@gmail.com'
+      email: 'pedro@gmail.com',
+      seleccionado: false
     }
 
   ]
@@ -45,13 +48,28 @@ export default function App() {
     
   }
 
+
+  function seleccionarUsuarioPorId (user_id){
+
+  }
+
+  function deseleccionarUsuarioPorId(user_id){
+
+  }
+
   for(const usuario of usuarios){
     usuarios_JSX.push(
       <div key={usuario.id}>
         <h2>{usuario.nombre}</h2>
         <div>Email: <b>{usuario.email}</b></div>
         <div>
-          Acciones: <button onClick={() => eliminarUsuarioPorId(usuario.id)}>Eliminar</button>
+          Acciones: 
+          <button onClick={() => eliminarUsuarioPorId(usuario.id)}>Eliminar</button>
+          {
+            usuario.seleccionado 
+            ? <button onClick={deseleccionarUsuarioPorId}>quitar seleccion</button> 
+            : <button onClick={seleccionarUsuarioPorId}>seleccionar</button>
+          }
         </div>
         <hr/>
       </div>
@@ -61,9 +79,12 @@ export default function App() {
 
 
   /* 
-  eliminarTodosLosUsuarios (evento)
-    Debe eliminar a todos los usuarios del estado (osea que la lista debe quedar vacia)
-    Asociar esta funcion a un boton de 'eliminar usuarios'
+
+  seleccionarUsuarioPorId(user_id)
+    Debemos actualizar el usuario en la lista de usuarios para que la propiedad seleccionado sea true
+
+  deseleccionarUsuarioPorId(user_id)
+    Debemos actualizar el usuario en la lista de usuarios para que la propiedad seleccionado sea false
   */
 
 
@@ -89,6 +110,7 @@ export default function App() {
         : <div>
           {usuarios_JSX}
           <button onClick={eliminarUsuarios}>Eliminar usuarios</button>
+          
         </div>}
       
       
