@@ -34,25 +34,25 @@ export default function App() {
   let usuarios_JSX = []
 
 
-  function eliminarUsuarioPorId (user_id){
+  function eliminarUsuarioPorId(user_id) {
     const usuarios_cloned = [...usuarios]
 
-    for(const user of usuarios_cloned){
-      if(user.id === user_id){
+    for (const user of usuarios_cloned) {
+      if (user.id === user_id) {
         const index = usuarios_cloned.indexOf(user)
         usuarios_cloned.splice(index, 1)
         setUsuarios(usuarios_cloned)
         return
       }
     }
-    
+
   }
 
-  function toggleSeleccionUsuarioPorId (user_id){
+  function toggleSeleccionUsuarioPorId(user_id) {
     const usuarios_cloned = [...usuarios]
     for (let usuario of usuarios_cloned) {
       if (usuario.id === user_id) {
-   
+
         usuario.seleccionado = !usuario.seleccionado
         setUsuarios(usuarios_cloned)
         return
@@ -62,54 +62,113 @@ export default function App() {
 
   console.log(usuarios)
 
-  for(const usuario of usuarios){
+  for (const usuario of usuarios) {
     usuarios_JSX.push(
       <div key={usuario.id}>
         <h2>{usuario.nombre}</h2>
         <div>Email: <b>{usuario.email}</b></div>
         <div>
-          Acciones: 
+          Acciones:
           <button onClick={() => eliminarUsuarioPorId(usuario.id)}>Eliminar</button>
           {
-            usuario.seleccionado 
-            ? <button onClick={() => toggleSeleccionUsuarioPorId(usuario.id)}>quitar seleccion</button> 
-            : <button onClick={() => toggleSeleccionUsuarioPorId(usuario.id)}>seleccionar</button>
+            usuario.seleccionado
+              ? <button onClick={() => toggleSeleccionUsuarioPorId(usuario.id)}>quitar seleccion</button>
+              : <button onClick={() => toggleSeleccionUsuarioPorId(usuario.id)}>seleccionar</button>
           }
           <input type="checkbox" checked={usuario.seleccionado} onChange={() => toggleSeleccionUsuarioPorId(usuario.id)} />
         </div>
-        <hr/>
+        <hr />
       </div>
     )
   }
 
-  function eliminarUsuarios (){
+  function eliminarUsuarios() {
     setUsuarios([])
   }
 
+  /* 
+    Si hay algun usuario seleccionado debe renderizarse el boton debajo de la lista de usuarios "Eliminar seleccionados"
+    Al dar click al boton eliminar seleccionados solo debe eliminar del estado de usuarios a los usuarios que su propiedad seleccionado fuera verdadero
+  
+    Al eliminarse se eliminara en consecuencia este boton de "eliminar seleccionados" ya que no deberian quedar usuarios seleccionados
+  
+    contabilizarSeleccionados () 
+      Buscar en el estado de usuarios la cantidad de usuarios que seleccionado sea true
+  
+  */
+  let cantidad_seleccionados = 0
+  for (const usuario of usuarios) {
+    if (usuario.seleccionado) {
+      cantidad_seleccionados = cantidad_seleccionados + 1
+    }
+  }
+
+
+  function eliminarSeleccionados() {
+    /* 
+      Creo una lista nueva donde discrimino a los usuarios no seleccionados y la seteo como nueva lista de usuarios
+    */
+    const usuariosFiltrados = []
+    for(let usuario of usuarios){
+      if(!usuario.seleccionado){
+        usuariosFiltrados.push(usuario)
+      }
+    }
+
+    setUsuarios(usuariosFiltrados)
+  }
+
+
+    return (
+      <div>
+        <h1>Hola mundo desde JS</h1>
+        {
+          usuarios.length === 0
+            ? <span>Lista de usuarios vacia</span>
+            : <div>
+              {usuarios_JSX}
+              <button onClick={eliminarUsuarios}>Eliminar usuarios</button>
+              {
+                cantidad_seleccionados > 0 && <button onClick={eliminarSeleccionados}>Eliminar seleccionados ({cantidad_seleccionados})</button>
+              }
+            </div>}
+
+
+        <Contador />
+      </div>
+    )
+  }
+
+
+
+
 /* 
-  Si hay algun usuario seleccionado debe renderizarse el boton debajo de la lista de usuarios "Eliminar seleccionados"
-  Al dar click al boton eliminar seleccionados solo debe eliminar del estado de usuarios a los usuarios que su propiedad seleccionado fuera verdadero
-
-  Al eliminarse se eliminara en consecuencia este boton de "eliminar seleccionados" ya que no deberian quedar usuarios seleccionados
 
 
-*/
 
 
+  let usuarios_seleccionados = 0
+  for (let usuario of usuarios) {
+    if (usuario.seleccionado === true) {
+      usuarios_seleccionados++
+    }
+  }
   return (
     <div>
       <h1>Hola mundo desde JS</h1>
       {
         usuarios.length === 0
-        ? <span>Lista de usuarios vacia</span>
-        : <div>
-          {usuarios_JSX}
-          <button onClick={eliminarUsuarios}>Eliminar usuarios</button>
-          
-        </div>}
-      
-      
-      <Contador/>
-    </div>
-  )
-}
+          ? <span>Lista de usuarios vacía</span>
+          : <div>
+              {usuarios_JSX}
+              {usuarios_seleccionados > 0
+                ? <button onClick={eliminarUsuarios}>
+                    Eliminar usuarios seleccionados
+                  </button>
+                : <span></span>
+              }
+            </div>
+      }
+*/
+
+
