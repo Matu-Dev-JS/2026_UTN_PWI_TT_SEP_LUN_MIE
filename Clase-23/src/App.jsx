@@ -48,8 +48,6 @@ export default function App() {
     
   }
 
-
-  
   function toggleSeleccionUsuarioPorId (user_id){
     const usuarios_cloned = [...usuarios]
     for (let usuario of usuarios_cloned) {
@@ -87,6 +85,17 @@ export default function App() {
   function eliminarUsuarios (){
     setUsuarios([])
   }
+
+/* 
+  Si hay algun usuario seleccionado debe renderizarse el boton debajo de la lista de usuarios "Eliminar seleccionados"
+  Al dar click al boton eliminar seleccionados solo debe eliminar del estado de usuarios a los usuarios que su propiedad seleccionado fuera verdadero
+
+  Al eliminarse se eliminara en consecuencia este boton de "eliminar seleccionados" ya que no deberian quedar usuarios seleccionados
+
+
+*/
+
+
   return (
     <div>
       <h1>Hola mundo desde JS</h1>
