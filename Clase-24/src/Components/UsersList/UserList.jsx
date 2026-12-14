@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import useUsersList from '../../hooks/useUsersList'
 import UserCard from '../UserCard/UserCard'
 
@@ -35,12 +35,10 @@ export default function UserList() {
 
     const [nuevoUsuario, setNuevoUsuario] = useState({
         nombre: {
-            value: '',
-            errors: []
+            value: ''
         },
         email: {
-            value: '',
-            errors: []
+            value: ''
         }
     })
 
@@ -106,18 +104,58 @@ export default function UserList() {
             
         }
 
+
+
+        function onChangeInput (event){
+            const campo = event.target
+            const nombre_campo = campo.name
+            const valor_campo = campo.value
+            const nuevoUsuarioClonado = {...nuevoUsuario}
+            nuevoUsuarioClonado[nombre_campo].value = valor_campo
+            setNuevoUsuario(nuevoUsuarioClonado)
+            
+
+        }
+
+        const form_values = {
+            email: {
+                errors: []
+            },
+            nombre: {
+                errors: []
+            }
+        }
+
+        if ( nuevoUsuario.email.value && !(/^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/.test(nuevoUsuario.email.value))) {
+            form_values.email.errors.push('Email invalido')
+        }
+        else{
+            form_values.email.errors = []
+        }
+
+        if (nuevoUsuario.nombre.value && nuevoUsuario.nombre.value.length < 3) {
+            form_values.nombre.errors.push(
+                "El nombre debe tener un mínimo de 3 caracteres"
+            );
+        } 
+        else{
+            form_values.nombre.errors = []
+        }
+
+        
         const nombreErrorListJSX = []
         const emailErrorListJSX = []
 
         if(nuevoUsuario){
-            for(const error of nuevoUsuario.nombre.errors){
+            for(const error of form_values.nombre.errors){
                 nombreErrorListJSX.push(<p>{error}</p>)
             }
     
-            for(const error of nuevoUsuario.email.errors){
+            for(const error of form_values.email.errors){
                 emailErrorListJSX.push(<p>{error}</p>)
             }
         }
+
         return (
             <div>
 
@@ -126,12 +164,24 @@ export default function UserList() {
                         <h1>Alta Usuario</h1>
                         <div>
                             <label htmlFor="nombre">Nombre usuario:</label>
-                            <input type="text" name="nombre" id="nombre" />
+                            <input 
+                                type="text" 
+                                name="nombre" 
+                                id="nombre" 
+                                onChange={onChangeInput} 
+                                value={nuevoUsuario.nombre.value} 
+                            />
                             {nombreErrorListJSX}
                         </div>
                         <div>
                             <label htmlFor="email">Ingresa tu email: </label>
-                            <input type="text" name="email" id="email" />
+                            <input 
+                                type="text" 
+                                name="email" 
+                                id="email" 
+                                onChange={onChangeInput} 
+                                value={nuevoUsuario.email.value}
+                            />
                             {emailErrorListJSX}
                         </div>
                         <button type="submit">Dar de alta</button>
