@@ -9,6 +9,15 @@ Y los hooks la RESPONSABILIDAD de la logica
 */
 
 
+/* 
+Agregar un formulario para la alta de usuarios, no es necesario usar un hook de momento
+El formulario tendra los campos nombre y email
+El nombre debera tener 3 caracteres almenos
+El email debera contar con un @
+Si el formulario falla NO debe agregar el usuario, solo mostrar el error/motivo del fallo
+Si no hay fallos se debe agregar a usuario a la lista de usuarios interna del useUsersList
+*/
+
 export default function UserList() {
 
     const {
@@ -16,6 +25,7 @@ export default function UserList() {
         toggleSeleccionUsuarioPorId,
         eliminarSeleccionados,
         eliminarUsuarios,
+        crearUsuario,
         cantidad_seleccionados,
         usuarios
     } = useUsersList()

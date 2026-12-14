@@ -36,6 +36,18 @@ function useUsersList() {
     const usuarios = usuariosState[0]
     const setUsuarios = usuariosState[1]
 
+    function crearUsuario (nombre, email){
+        const new_user = {
+            id: usuarios.length + 1,
+            seleccionado: false,
+            nombre: nombre,
+            email: email
+        }
+        const cloned_users = [...usuarios]
+        cloned_users.push(new_user)
+        setUsuarios(cloned_users)
+    }
+
 
     function eliminarUsuarioPorId(user_id) {
         const usuarios_cloned = [...usuarios]
@@ -88,6 +100,7 @@ function useUsersList() {
         toggleSeleccionUsuarioPorId,
         eliminarSeleccionados,
         eliminarUsuarios,
+        crearUsuario,
         cantidad_seleccionados,
         usuarios
     }

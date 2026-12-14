@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react'
 import './index.css'
 import LoginForm from './Components/LoginForm/LoginForm'
+import UserList from './Components/UsersList/UserList'
 
 export default function App() {
 
@@ -8,6 +9,7 @@ export default function App() {
   return (
     <div>
       <LoginForm/>
+      <UserList/>
     </div>
   )
 }
