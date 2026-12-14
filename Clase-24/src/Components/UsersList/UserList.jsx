@@ -18,6 +18,9 @@ Si el formulario falla NO debe agregar el usuario, solo mostrar el error/motivo 
 Si no hay fallos se debe agregar a usuario a la lista de usuarios interna del useUsersList
 */
 
+
+
+
 export default function UserList() {
 
     const {
@@ -30,38 +33,118 @@ export default function UserList() {
         usuarios
     } = useUsersList()
 
-    if(usuarios.length === 0){
+    const [nuevoUsuario, setNuevoUsuario] = useState({
+        nombre: {
+            value: '',
+            errors: []
+        },
+        email: {
+            value: '',
+            errors: []
+        }
+    })
+
+
+    if (usuarios.length === 0) {
         return (
             <div>
                 <span>Lista de usuarios vacia</span>
             </div>
         )
     }
-    else{
+    else {
 
         let usuarios_JSX = []
 
         for (const usuario of usuarios) {
             usuarios_JSX.push(
-                <UserCard 
-                    usuario={usuario} 
-                    eliminarUsuarioPorId={eliminarUsuarioPorId} 
+                <UserCard
+                    usuario={usuario}
+                    eliminarUsuarioPorId={eliminarUsuarioPorId}
                     toggleSeleccionUsuarioPorId={toggleSeleccionUsuarioPorId}
                     key={usuario.id}
                 />
             )
         }
 
+        
+
+        function handleSubmit(event) {
+            event.preventDefault()
+            const form = event.target;
+            const form_values = {
+                nombre: {
+                    value: form.nombre.value,
+                    errors: [],
+                },
+                email: {
+                    value: form.email.value,
+                    errors: [],
+                },
+            };
+
+            /* if(form_values.email.value.includes('@') && form_values.email.value.includes('.')) */
+            if (!(/^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/.test(form_values.email.value))) {
+                form_values.email.errors.push('Email invalido')
+            }
+
+            if (form_values.nombre.value.length < 3) {
+                form_values.nombre.errors.push(
+                    "El nombre debe tener un mínimo de 3 caracteres"
+                );
+            } 
+
+            console.log(form_values)
+            if(form_values.email.errors.length === 0 && form_values.nombre.errors.length === 0){
+                crearUsuario(form_values.nombre.value, form_values.email.value)
+                form.reset()
+            }
+            else{
+                setNuevoUsuario(form_values)
+            }
+
+            
+        }
+
+        const nombreErrorListJSX = []
+        const emailErrorListJSX = []
+
+        if(nuevoUsuario){
+            for(const error of nuevoUsuario.nombre.errors){
+                nombreErrorListJSX.push(<p>{error}</p>)
+            }
+    
+            for(const error of nuevoUsuario.email.errors){
+                emailErrorListJSX.push(<p>{error}</p>)
+            }
+        }
         return (
             <div>
+
+                <div>
+                    <form onSubmit={handleSubmit}>
+                        <h1>Alta Usuario</h1>
+                        <div>
+                            <label htmlFor="nombre">Nombre usuario:</label>
+                            <input type="text" name="nombre" id="nombre" />
+                            {nombreErrorListJSX}
+                        </div>
+                        <div>
+                            <label htmlFor="email">Ingresa tu email: </label>
+                            <input type="text" name="email" id="email" />
+                            {emailErrorListJSX}
+                        </div>
+                        <button type="submit">Dar de alta</button>
+                    </form>
+                </div>
                 <div className='users-container'>
                     {usuarios_JSX}
                 </div>
                 <div>
                     <button onClick={eliminarUsuarios}>Eliminar usuarios</button>
                     {
-                        cantidad_seleccionados > 0 
-                        && 
+                        cantidad_seleccionados > 0
+                        &&
                         <button onClick={eliminarSeleccionados}>Eliminar seleccionados ({cantidad_seleccionados})</button>
                     }
                 </div>
@@ -69,3 +152,6 @@ export default function UserList() {
         )
     }
 }
+
+
+
