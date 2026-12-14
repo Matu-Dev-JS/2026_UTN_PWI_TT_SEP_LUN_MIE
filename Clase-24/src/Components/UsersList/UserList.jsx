@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react'
 import useUsersList from '../../hooks/useUsersList'
 import UserCard from '../UserCard/UserCard'
+import { validateEmail, validateStringMinLength } from '../../utils/validations'
 
 
 /* 
@@ -126,16 +127,17 @@ export default function UserList() {
             }
         }
 
-        if ( nuevoUsuario.email.value && !(/^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/.test(nuevoUsuario.email.value))) {
+        if ( nuevoUsuario.email.value && !validateEmail(nuevoUsuario.email.value)) {
             form_values.email.errors.push('Email invalido')
         }
         else{
             form_values.email.errors = []
         }
 
-        if (nuevoUsuario.nombre.value && nuevoUsuario.nombre.value.length < 3) {
+        const NOMBRE_MIN_LENGHT = 3 
+        if (nuevoUsuario.nombre.value && !validateStringMinLength(nuevoUsuario.nombre.value, NOMBRE_MIN_LENGHT)) {
             form_values.nombre.errors.push(
-                "El nombre debe tener un mínimo de 3 caracteres"
+                `El nombre debe tener un mínimo de ${NOMBRE_MIN_LENGHT} caracteres`
             );
         } 
         else{
