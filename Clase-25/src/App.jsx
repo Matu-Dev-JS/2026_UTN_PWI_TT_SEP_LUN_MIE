@@ -5,6 +5,7 @@ import UserList from './Components/UsersList/UserList'
 import { Route, Routes } from 'react-router'
 import HomeScreen from './Screens/HomeScreen/HomeScreen'
 import LoginScreen from './Screens/LoginScreen/LoginScreen'
+import UserDetailScreen from './Screens/UserDetailScreen/UserDetailScreen'
 
 export default function App() {
 
@@ -18,6 +19,10 @@ export default function App() {
       <Route 
         path='/login'
         element={<LoginScreen/>}
+      />
+      <Route 
+        path='/users/:user_id'
+        element={<UserDetailScreen/>}
       />
     </Routes>
   )

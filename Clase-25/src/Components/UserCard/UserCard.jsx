@@ -1,4 +1,5 @@
 import React from 'react'
+import { Link } from 'react-router'
 
 export default function UserCard({usuario, eliminarUsuarioPorId, toggleSeleccionUsuarioPorId}) {
     return (
@@ -14,6 +15,7 @@ export default function UserCard({usuario, eliminarUsuarioPorId, toggleSeleccion
                         : <button onClick={() => toggleSeleccionUsuarioPorId(usuario.id)}>seleccionar</button>
                 }
                 <input type="checkbox" checked={usuario.seleccionado} onChange={() => toggleSeleccionUsuarioPorId(usuario.id)} />
+                <Link to={`/users/${usuario.id}`}>Ver detalle mejorado</Link>
             </div>
             <hr />
         </div>
